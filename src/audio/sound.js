@@ -1,0 +1,7 @@
+let ac,osc,sub,gain,nbuf,skid;
+export function initAudio(){try{if(!ac){ac=new AudioContext();osc=ac.createOscillator();osc.type='sawtooth';gain=ac.createGain();const f=ac.createBiquadFilter();f.frequency.value=500;osc.connect(f).connect(gain).connect(ac.destination);osc.start();sub=ac.createOscillator();sub.type='square';sub.connect(f);sub.start()}ac.resume()}catch(e){}}
+function noiseSrc(type,freq,vol,loop){if(!nbuf){nbuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=nbuf;src.loop=loop;f.type=type;f.frequency.value=freq;g.gain.value=vol;src.connect(f).connect(g).connect(ac.destination);src.start();return{src,g}}
+export function crashSound(power){if(!ac)return;const n=noiseSrc('lowpass',1800,Math.min(.7,power/30),false);n.g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.5);n.src.stop(ac.currentTime+.55)}
+export function engineSound(slip,rpm,gas,racing){if(!ac)return;if(!skid)skid=noiseSrc('bandpass',2200,0,true);skid.g.gain.value=slip&&racing?.12:0;osc.frequency.value=40+Math.min(1.1,rpm)*130;sub.frequency.value=osc.frequency.value*.5+2;gain.gain.value=racing?(gas?.08:.04):0}
+globalThis.document?.addEventListener?.('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+export function muteEngine(){if(!ac)return;gain.gain.value=0;if(skid)skid.g.gain.value=0}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Midnight Run</title>
+<meta name="claude:search" content="A 3D street racing game played from a chase or hood camera. Race three rivals for three laps on a sunset circuit with touch or keyboard controls and nitro. A browser car racing game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,500;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/ui/style.css">
+</head><body><div id="grade"><div id="tint"></div></div>
+<div id="rot">⟳<br>Phone ko tircha (landscape) karein.<br>Auto-rotate on rakhein.</div><div id="hud"><canvas id="map" width="110" height="110" style="left:auto;top:70px;right:110px;bottom:auto;pointer-events:none"></canvas><div id="info"></div><div id="msg"></div><div id="spd"><span id="v">0</span> <small>km/h · <span id="gear">N</span></small><div id="bar"><div id="nos"></div></div></div></div>
+<button id="L">❮</button><button id="R">❯</button><button id="B">BRAKE/R</button><button id="G">GAS</button><button id="N">NITRO</button><div id="wheel"><i></i></div><button id="U">G+</button><button id="Dn">G−</button><button id="H">DRIFT</button><button id="mode">AUTO</button><button id="cam">CAM</button>
+<div id="start"><h1>Midnight Run</h1><p>10 cars mein se chunein. 3 laps, 2 rivals. Phone ko landscape mein rakhein.<br>Keyboard: arrows, Space = nitro, C = camera</p><div id="sel"><button id="prev">‹</button><div><b id="name"></b><small>Speed</small><i><u id="ts"></u></i><small>Pickup</small><i><u id="ac"></u></i></div><button id="next">›</button></div><button id="open">WORKSHOP</button> <button id="gfx"></button> <button id="look"></button> <button id="go">Race shuru karein</button></div>
+<div id="garage"><p><button id="close">‹ Back</button> <button id="stock">Reset</button></p><div id="glist"></div></div>
+<script type="module" src="./src/main.js"></script>
+</body></html>
